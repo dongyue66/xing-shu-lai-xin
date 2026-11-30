@@ -275,7 +275,7 @@ body[data-stage="orbit"] .night::after{
 .letter>*{transition:opacity .53s ease,translate .59s ease}
 .letter.shown>*:nth-child(2){transition-delay:.13s}
 .letter.shown>*:nth-child(3){transition-delay:.23s}
-.letter.shown>*:nth-child(4){transition-delay:.32s}
+.letter.shown>.signature{transition-delay:.32s}
 .letter h1{line-height:1.23;font-size:clamp(40px,4.55vw,74px);max-width:98%}
 .letter .message{font-family:var(--sans);font-size:clamp(13px,1.08vw,17px);font-weight:400}
 .console-layer{
@@ -560,9 +560,64 @@ body:has(#opening:not(.done):not([hidden])) .night::after{
   .cover .cover-seal{width:37px;height:37px;font-size:22px;margin-bottom:13px}
   .cover .cover-actions{margin-top:14px}
 }
+#opening{
+  --envelope-paper:radial-gradient(ellipse at 16% -13%,#c0849957,transparent 58%),linear-gradient(145deg,#342540ed,#201c35f2 52%,#2c2646ee);
+  --envelope-edge:#eec8b981;
+  --envelope-fold:linear-gradient(126deg,#d9a9c481,#675a9888 56%,#8896b470);
+  --envelope-wax:radial-gradient(circle at 40% 35%,#ffddbe8c,#7d527f 59%,#3b2748);
+  --envelope-crease:linear-gradient(142deg,transparent 35%,#edd1de38 49%,transparent 63%);
+  --flap-polygon:polygon(0 0,100% 0,79% 47%,51% 100%,49% 100%,21% 47%)
+}
+#opening[data-envelope="wax"]{
+  --envelope-paper:radial-gradient(ellipse at 25% 8%,#6f263580,transparent 61%),linear-gradient(148deg,#4c2631,#32202c 68%,#3d2833);
+  --envelope-edge:#e3b383b7;--envelope-fold:linear-gradient(153deg,#a05d666e,#5c2d3c 65%,#703844);
+  --envelope-wax:radial-gradient(circle at 37% 30%,#dfa481,#ac4d55 48%,#602936 76%,#39212b);
+  --envelope-crease:linear-gradient(135deg,transparent 31%,#ffc28b35 49%,transparent 68%);
+  --flap-polygon:polygon(0 0,100% 0,54% 98%,50% 100%,46% 98%)
+}
+#opening[data-envelope="frost"]{
+  --envelope-paper:radial-gradient(ellipse at 76% -6%,#86b9d26e,transparent 62%),linear-gradient(149deg,#2d4655,#243447 58%,#232b42);
+  --envelope-edge:#c6e5efb7;--envelope-fold:linear-gradient(112deg,#d5f4f0a9,#6d9fbe79 59%,#aecddd94);
+  --envelope-wax:radial-gradient(circle at 37% 32%,#e7fffd,#6b9da9 57%,#3e596d);
+  --envelope-crease:linear-gradient(145deg,transparent 36%,#f0ffff6b 49%,transparent 62%);
+  --flap-polygon:polygon(0 0,100% 0,87% 49%,55% 100%,45% 100%,13% 49%)
+}
+#opening[data-envelope="orbit"]{
+  --envelope-paper:radial-gradient(ellipse at 75% 0%,#5255a987,transparent 63%),linear-gradient(147deg,#1d233e,#171e34 61%,#252944);
+  --envelope-edge:#acb6f198;
+  --envelope-fold:repeating-linear-gradient(149deg,transparent 0px 5px,#c4dcff18 6px 7px),linear-gradient(120deg,#6c7dc1ac,#343d70c2 57%,#759bfaba);
+  --envelope-wax:radial-gradient(circle at 40% 37%,#c4ddff,#6564a9 51%,#343659);
+  --envelope-crease:linear-gradient(134deg,transparent 40%,#c0d8ff4a 50%,transparent 59%);
+  --flap-polygon:polygon(0 0,100% 0,92% 35%,64% 63%,54% 100%,46% 100%,36% 63%,8% 35%)
+}
+.envelope-options-label{margin:12px 0 6px;color:#dcbecb;font:13px/1.4 var(--sans)}
+#envelopeOptions button{font-size:12px;text-align:center}
+#opening .cover{
+  --flap-size:clamp(58px,11dvh,105px);
+  padding-top:calc(var(--flap-size) + 24px);
+  background:var(--envelope-paper);border-color:var(--envelope-edge)
+}
+#opening[data-envelope="orbit"] .cover{border-radius:10px}
+#opening:not(.unsealing):not(.done) .cover{animation:envelope-arrive .82s cubic-bezier(.21,.76,.29,1) both}
+@keyframes envelope-arrive{from{opacity:0;transform:translate3d(0,18px,0) scale(.976)}to{opacity:1;transform:none}}
+.cover-envelope{position:absolute;inset:0 0 auto;height:var(--flap-size);perspective:680px;pointer-events:none}
+.cover-flap{
+  position:absolute;inset:0;border-radius:18px 18px 0 0;clip-path:var(--flap-polygon);
+  background:var(--envelope-crease),var(--envelope-fold);transform-origin:50% top;
+  transition:transform .56s cubic-bezier(.22,.65,.28,1),opacity .48s ease
+}
+#opening .cover-envelope .cover-seal{
+  position:absolute;left:50%;top:82%;translate:-50% -50%;margin:0;background:var(--envelope-wax);
+  border-color:var(--envelope-edge);transition:opacity .24s ease,scale .38s ease
+}
+.cover-paper{position:relative;z-index:1;transition:transform .51s cubic-bezier(.21,.72,.28,1),opacity .45s ease}
+#opening.unsealing .cover-flap{transform:rotateX(112deg);opacity:.21}
+#opening.unsealing .cover-envelope .cover-seal{animation:none;opacity:0;scale:.69}
+#opening.unsealing .cover-paper{transform:translate3d(0,-17px,0);opacity:.69}
 @media(prefers-reduced-motion:reduce){
-  #opening,#opening .cover{transition:none}
+  #opening,#opening .cover,.cover-flap,.cover-paper,#opening .cover-envelope .cover-seal{transition:none}
   #opening .cover,.cover .cover-seal,#opening .cover::after,.dream-aura,.dream-dust.twinkle,.dream-comet{animation:none}
+  #opening:not(.unsealing):not(.done) .cover{animation:none}
   #opening.done .cover{scale:1;transform:none}
 }
 
@@ -579,10 +634,48 @@ body:has(#opening:not(.done):not([hidden])) .night::after{
 .photo-thumbs:empty{display:none}
 .photo-thumb{position:relative;aspect-ratio:1;border-radius:6px;border:1px solid #e6c0af64}
 .photo-thumb img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
-.photo-thumb button{
+.photo-thumb .photo-pick{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:inherit;background:transparent}
+.photo-thumb .photo-pick[aria-pressed="true"]{outline:2px solid #f1c5ad;outline-offset:1px}
+.photo-thumb .photo-remove{
   position:absolute;right:1px;top:1px;width:23px;height:23px;padding:0;text-align:center;
   border-radius:50%;background:#211724e8;color:#fff2e6;font:18px/21px var(--sans)
 }
+.photo-detail{padding:3px 10px 11px;margin:9px 0;border:1px solid #c79bad3e;border-radius:9px;background:#201728}
+.photo-detail label:first-child{display:block;margin-top:5px}
+#photoDetailNumber{font-size:11px;color:#c5a8bb}
+.photo-frame-label{margin:8px 0 5px;color:#e6cbd4}
+.photo-frame-options{display:flex;gap:5px;flex-wrap:wrap}
+.photo-frame-options button{
+  padding:5px 7px;display:flex;gap:4px;align-items:center;color:#f2dedf;background:#301f35;
+  border:1px solid #d7a9c64a;border-radius:7px;font:11px/1.4 var(--sans)
+}
+.photo-frame-options button::before{
+  content:"";width:13px;height:10px;border-radius:2px;background:var(--frame-surface);
+  box-shadow:inset 0 0 0 1px var(--frame-line),inset 0 0 0 3px #211b2c56
+}
+.photo-frame-options button[aria-pressed="true"]{border-color:#fbcaaf;box-shadow:0 0 12px #eeb4bb24}
+:where(.memory-print,.memory-back,.photo-frame-options button){
+  --frame-surface:linear-gradient(140deg,#f6d7be,#b58691 42%,#6e536a 72%,#e3af9c);
+  --frame-line:#f7d0bbd4;--frame-shade:#4b253cbb;--frame-glow:#dfa2ae49
+}
+[data-frame="ice"]{
+  --frame-surface:linear-gradient(135deg,#aff7ff,#45618e 35%,#1b304b 66%,#8be2ed);
+  --frame-line:#b0eaf5cb;--frame-shade:#143c61c9;--frame-glow:#5bcbe55c
+}
+[data-frame="paper"]{
+  --frame-surface:linear-gradient(136deg,#f7ebd4,#d2bfab);--frame-line:#fff6e7c5;
+  --frame-shade:#86776b86;--frame-glow:#fae4ba37
+}
+[data-frame="violet"]{
+  --frame-surface:linear-gradient(143deg,#cca3fa,#5d2c9e 38%,#19214c 70%,#729ce8);
+  --frame-line:#d2b5fbd6;--frame-shade:#261246dd;--frame-glow:#9d6aff68
+}
+[data-frame="noir"]{
+  --frame-surface:linear-gradient(150deg,#4e3b3b,#1d1927 34%,#231c25 76%,#80624f);
+  --frame-line:#d3ab80dc;--frame-shade:#090712cb;--frame-glow:#b9966338
+}
+.memory-letter > :is(#letterTitle,#wish){display:none}
+.memory-words:not([hidden]){display:block}
 .memory-gallery{position:fixed;inset:0;z-index:1;overflow:hidden;pointer-events:none;opacity:0}
 .memory-stage{
   --memory-width:min(42vw,710px);
@@ -596,23 +689,52 @@ body:has(#opening:not(.done):not([hidden])) .night::after{
     radial-gradient(ellipse 36% 33% at 62% 61%,#aa83f32c,transparent 93%)
 }
 .memory-viewport{
-  position:absolute;inset:-22px -20px;overflow:hidden;touch-action:pan-y pinch-zoom;
-  mask-image:linear-gradient(90deg,transparent,#000 15px,#000 calc(100% - 15px),transparent)
+  position:absolute;inset:-30px -31px;overflow:hidden;touch-action:pan-y pinch-zoom;
+  mask-image:linear-gradient(90deg,transparent,#000 15px,#000 calc(100% - 15px),transparent),
+    linear-gradient(180deg,transparent,#000 11px,#000 calc(100% - 11px),transparent);
+  mask-composite:intersect
 }
+.memory-stack{
+  position:absolute;left:50%;top:50%;width:var(--photo-width,0px);height:var(--photo-height,0px);
+  transform:translate3d(-50%,-50%,0);isolation:isolate;pointer-events:none
+}
+.memory-back{
+  position:absolute;inset:0;border:1px solid var(--frame-line);border-radius:11px;
+  background:var(--frame-surface);box-shadow:0 5px 19px var(--frame-shade);
+  transform:translate3d(9px,7px,0) rotate(3deg) scale(.988);opacity:.70
+}
+.memory-back:nth-child(2){z-index:-1;transform:translate3d(19px,13px,0) rotate(5deg) scale(.981);opacity:.39}
 .memory-print{
-  position:absolute;left:50%;top:50%;width:min(var(--memory-width),calc(var(--photo-ratio)*var(--memory-height)));
-  aspect-ratio:var(--photo-ratio);display:block;border:0;padding:0;overflow:hidden;
-  border-radius:clamp(8px,1vw,14px);background:#181426;
-  box-shadow:0 18px 65px #0e082e9c,0 0 42px #e7b6eb24;
+  --frame-side:clamp(5px,.66vw,9px);--frame-top:var(--frame-side);--frame-bottom:var(--frame-side);--frame-radius:11px;
+  position:absolute;left:50%;top:50%;
+  width:min(var(--memory-width),calc(var(--photo-ratio)*(var(--memory-height) - var(--frame-top) - var(--frame-bottom)) + var(--frame-side)*2));
+  display:block;border:0;padding:var(--frame-top) var(--frame-side) var(--frame-bottom);border-radius:var(--frame-radius);
+  background:var(--frame-surface);box-shadow:0 17px 44px #10091d91,0 0 35px var(--frame-glow);
   visibility:hidden;pointer-events:none;transform:translate3d(-50%,-50%,0)
 }
 .memory-print.leaving,.memory-print.current{visibility:visible}
+.memory-print.leaving{z-index:2}
 .memory-print.current{z-index:1;pointer-events:auto;cursor:zoom-in}
-.memory-print img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
-.memory-print::after{
-  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  border:1px solid #f9e3f284;box-shadow:inset 0 0 0 1px #2a15325e
+.memory-print img{
+  display:block;width:100%;height:auto;aspect-ratio:var(--photo-ratio);pointer-events:none;
+  object-fit:contain;background:#171323;border-radius:max(2px,calc(var(--frame-radius) - 4px))
 }
+.memory-print::after{
+  content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;
+  border:1px solid var(--frame-line);box-shadow:inset 0 0 0 1px var(--frame-shade)
+}
+.memory-print[data-frame="ice"]{
+  --frame-side:clamp(6px,.8vw,11px);--frame-radius:5px;
+  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)
+}
+.memory-print[data-frame="paper"]{
+  --frame-side:clamp(7px,1vw,15px);--frame-bottom:clamp(17px,3vw,36px);--frame-radius:5px
+}
+.memory-print[data-frame="violet"]{--frame-radius:15px}
+.memory-print[data-frame="violet"]::after{inset:2px;box-shadow:0 0 8px var(--frame-glow),inset 0 0 5px var(--frame-line)}
+.memory-print[data-frame="noir"]{--frame-side:clamp(7px,1vw,14px);--frame-radius:6px}
+.memory-print[data-frame="noir"]::after{inset:3px;border-style:double;border-width:3px}
+.memory-print[data-frame="ice"]:focus-visible{box-shadow:inset 0 0 0 3px #defbff,0 0 35px var(--frame-glow)}
 .memory-print:focus-visible,.memory-nav button:focus-visible{outline:2px solid #ffe0bd;outline-offset:4px}
 .memory-nav{
   position:absolute;z-index:2;left:50%;top:50%;
@@ -657,7 +779,18 @@ body:has(#opening:not(.done):not([hidden])) .night::after{
   position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;
   opacity:0;pointer-events:none;transition:opacity .55s ease
 }
+body[data-stage="custom"] .night{overflow:hidden}
 body[data-stage="custom"] #customBackdrop{opacity:1}
+.background-fill{
+  position:absolute;inset:0;width:100%;height:100%;display:none;object-fit:cover;
+  transform:scale(1.1);filter:blur(23px) brightness(.59);pointer-events:none
+}
+.framed-backdrop,.mobile-backdrop-preview img.framed-backdrop{position:absolute;left:0;top:0;max-width:none;pointer-events:none}
+.framed-backdrop.has-photo-edges{
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),
+    linear-gradient(180deg,transparent,#000 4%,#000 85%,transparent);
+  mask-composite:intersect
+}
 body[data-stage="custom"] .night::after{
   background:linear-gradient(90deg,#171020d6,#17102055 44%,#160f2521 68%),
     linear-gradient(180deg,#1e152c4d,#22162625 50%,#150d20b5)
@@ -669,9 +802,42 @@ body[data-stage="custom"]:has(#opening:not(.done):not([hidden])) .night::after{
   grid-column:1/-1;height:auto;min-height:38px;align-items:center;
   background:linear-gradient(115deg,#3f2e43,#2a2236 52%,#342437)
 }
-.background-tools{display:flex;align-items:center;gap:8px;margin-top:9px}
-.background-tools img{width:47px;height:33px;border:1px solid #d5b1ac61;border-radius:5px;object-fit:cover}
-.background-tools button{padding:4px 9px;font-size:11px}
+.background-tools{margin-top:9px}
+.background-actions{display:flex;align-items:center;gap:8px}
+.background-actions img{width:47px;height:33px;border:1px solid #d5b1ac61;border-radius:5px;object-fit:cover}
+.background-actions button{padding:4px 9px;font-size:11px}
+.mobile-frame-editor{margin-top:11px;border:1px solid #cda9ce46;border-radius:9px;background:#201929}
+.mobile-frame-editor summary{padding:8px 12px;cursor:pointer;color:#f5d4c3;font:13px/1.5 var(--sans)}
+.mobile-frame-controls{display:grid;grid-template-columns:minmax(82px,36%) minmax(0,1fr);gap:clamp(9px,2.5vw,17px);padding:3px 11px 12px}
+.mobile-backdrop-preview{
+  position:relative;aspect-ratio:var(--preview-ratio,.46);isolation:isolate;overflow:hidden;
+  border:1px solid #e7bdd47a;border-radius:13px;background:#191124;cursor:grab;touch-action:none
+}
+.mobile-backdrop-preview.dragging{cursor:grabbing}
+.mobile-backdrop-preview:focus-visible{outline:2px solid #ffdfb7;outline-offset:3px}
+.mobile-backdrop-preview .background-fill.has-photo-edges{display:block;filter:blur(8px) brightness(.58)}
+.mobile-frame-ink{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#1b1029db,transparent 53%)}
+.mobile-frame-tree{
+  position:absolute;left:48%;right:3%;top:46%;bottom:22%;border-radius:3px;
+  background:linear-gradient(145deg,#e6f7edd9,#addec9a0 42%,#78b9a7bb);
+  clip-path:polygon(50% 0%,66% 28%,60% 27%,78% 49%,70% 48%,91% 70%,81% 70%,100% 92%,58% 97%,56% 100%,44% 100%,42% 97%,0 92%,19% 70%,9% 70%,30% 48%,22% 49%,40% 27%,34% 28%)
+}
+.mobile-frame-letter{
+  position:absolute;left:7%;bottom:19%;width:34%;height:9%;opacity:.89;
+  background:linear-gradient(#f9d6bd,#f9d6bd) top left / 85% 2px no-repeat,
+    linear-gradient(#fae2da,#fae2da) center left / 100% 1px no-repeat,
+    linear-gradient(#fae2da,#fae2da) bottom left / 73% 1px no-repeat
+}
+.mobile-backdrop-preview[data-photo-layout="center"] .mobile-frame-tree{left:9%;right:9%;top:12%;bottom:34%}
+.mobile-backdrop-preview[data-photo-layout="center"] .mobile-frame-letter{width:48%}
+.mobile-frame-settings{align-self:center;min-width:0;color:#f3dbdc;font:12px/1.55 var(--sans)}
+.mobile-frame-layout{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:13px}
+.mobile-frame-layout button,.mobile-frame-settings .ghost{
+  padding:5px 8px;border:1px solid #dbb2c353;border-radius:7px;color:#f6ddd8;background:#302436;font:12px/1.35 var(--sans)
+}
+.mobile-frame-layout button[aria-pressed="true"]{background:#f1c9b4;color:#331d2d;border-color:#f7dac4}
+#mobileBackdropZoom{display:block;width:100%;height:22px;margin:3px 0 9px;padding:0;accent-color:#e8afba}
+#mobileBackdropHelp{color:#dac1d0;font-size:11px;margin:8px 0 0}
 #backgroundStatus{margin:7px 0 0;color:#dcc5cf;font-size:11px}
 body.photo-moment .console-layer{opacity:.36}
 #atmosphere{transition:opacity .65s ease}
@@ -680,27 +846,67 @@ body.photo-moment[data-stage="orbit"] #atmosphere{opacity:.74}
 @media(prefers-reduced-motion:reduce){#atmosphere{transition:none}}
 body.photo-moment .shade{background:linear-gradient(90deg,#100b1a99,#20162526 47%,transparent 62%)}
 @media(max-width:899px) and (orientation:portrait){
+  #customBackdrop.framed-backdrop{inset:auto;left:0;top:0;object-fit:fill}
+  body[data-stage="custom"] #customBackdropFill.has-photo-edges{display:block}
   body[data-stage="custom"] .night::after{
     background:linear-gradient(0deg,#150f23e6,#21162970 36%,#19132521 71%,#1b15294d)
   }
   body.photo-moment .shade{background:linear-gradient(0deg,#120d21ef,#2015299e 18%,transparent 52%)}
+  body[data-stage="custom"][data-mobile-photo-layout="person"] .night::after,
+  body[data-stage="custom"][data-mobile-photo-layout="person"]:has(#opening:not(.done):not([hidden])) .night::after{
+    background:linear-gradient(180deg,#17112a48,transparent 18%,#180d2205 47%,#21142c4d 65%,#160e25be 88%,#120f20e6)
+  }
+  body[data-stage="custom"][data-mobile-photo-layout="person"] .shade{
+    background:linear-gradient(0deg,#120d20f0,#160e23b7 15%,#1e132a3b 36%,transparent 48%)
+  }
+  body[data-stage="custom"][data-mobile-photo-layout="person"] .console-a{top:51%;width:43vw;opacity:.56}
+  body[data-stage="custom"][data-mobile-photo-layout="person"] .console-a .console-window{height:min(62px,9dvh)}
+  body[data-stage="custom"][data-mobile-photo-layout="person"] .tree-aura{
+    --aura-x:76%;--aura-y:65%;--aura-width:56vw;--aura-height:31vh
+  }
+  body[data-stage="custom"][data-mobile-photo-layout="person"] .letter:not(.focused){width:43vw;max-height:23dvh}
+  body[data-stage="custom"][data-mobile-photo-layout="person"] .letter:not(.focused) h1{
+    font-size:clamp(22px,5.9vw,38px);letter-spacing:.035em;text-wrap:balance;margin:8px 0 10px
+  }
+  body[data-stage="custom"][data-mobile-photo-layout="person"] .memory-stage{
+    --memory-width:min(48vw,380px);--memory-height:min(24dvh,285px);left:72.8%;top:59%
+  }
+  body[data-stage="custom"][data-mobile-photo-layout="person"] .letter.focused{max-height:34dvh}
+  body[data-stage="custom"][data-mobile-photo-layout="person"] #opening{
+    place-items:end center;padding:20px 15px max(22px,5.5dvh);
+    background:linear-gradient(180deg,#10102643,transparent 22%,#160d2520 44%,#1d122c57 66%,#171024bc)
+  }
+  body[data-stage="custom"][data-mobile-photo-layout="person"] #opening .cover{
+    --flap-size:clamp(35px,6.1dvh,59px);
+    width:min(485px,100%);text-align:left;padding:clamp(22px,4dvh,42px) clamp(17px,5vw,28px) clamp(16px,2.8dvh,30px)
+  }
+  body[data-stage="custom"][data-mobile-photo-layout="person"] #opening .cover-envelope .cover-seal{
+    top:14px;right:19px;left:auto;translate:none;width:33px;height:33px;font-size:21px
+  }
+  body[data-stage="custom"][data-mobile-photo-layout="person"] #opening :is(.cover-recipient,h1){padding-right:44px}
+  body[data-stage="custom"][data-mobile-photo-layout="person"] #opening .cover-actions{justify-content:flex-start;margin-top:15px}
+  body[data-stage="custom"][data-mobile-photo-layout="person"] #opening :is(.dream-orbit,.dream-orbit-alt){top:72%;opacity:.38}
+  body[data-stage="custom"][data-mobile-photo-layout="person"] #opening .dream-aura{top:48%;height:48%;opacity:.38}
+  body[data-stage="custom"][data-mobile-photo-layout="person"] #opening .dream-comet{top:66%}
 }
 
 </style>
 </head>
 <body>
-<div class="night" aria-hidden="true"><img id="customBackdrop" alt="" hidden></div>
+<div class="night" aria-hidden="true"><img id="customBackdropFill" class="background-fill" alt="" hidden><img id="customBackdrop" alt="" hidden></div>
 
 <section id="opening" aria-label="贺卡封面">
   <article class="cover">
-    <div class="cover-seal" aria-hidden="true">✦</div>
-    <div class="cover-recipient" id="envTo"></div>
-    <h1 id="coverTitle">星树来信</h1>
-    <p id="coverNote"></p>
-    <footer class="cover-actions">
-      <button type="button" id="skipBtn" disabled>打开来信 <span aria-hidden="true">↗</span></button>
-      <button type="button" id="editCover" disabled>编辑贺卡</button>
-    </footer>
+    <div class="cover-envelope" aria-hidden="true"><div class="cover-flap"></div><div class="cover-seal">✦</div></div>
+    <div class="cover-paper">
+      <div class="cover-recipient" id="envTo"></div>
+      <h1 id="coverTitle">星树来信</h1>
+      <p id="coverNote"></p>
+      <footer class="cover-actions">
+        <button type="button" id="skipBtn" disabled>打开来信 <span aria-hidden="true">↗</span></button>
+        <button type="button" id="editCover" disabled>编辑贺卡</button>
+      </footer>
+    </div>
   </article>
 </section>
 
@@ -741,6 +947,7 @@ body.photo-moment .shade{background:linear-gradient(90deg,#100b1a99,#20162526 47
   <div class="to" id="recipient"></div>
   <h1 id="letterTitle">冬日来信</h1>
   <p class="message" id="wish"></p>
+  <div class="memory-words" id="memoryWords" hidden><h1 id="memoryTitle"></h1><p class="message" id="memoryWish"></p></div>
   <div class="signature" id="signature"></div>
 </section>
 
@@ -760,6 +967,8 @@ body.photo-moment .shade{background:linear-gradient(90deg,#100b1a99,#20162526 47
       <div><label for="coverTitleInput">封面标题</label><input id="coverTitleInput" maxlength="24"></div>
       <div><label for="coverNoteInput">封面短句</label><input id="coverNoteInput" maxlength="70"></div>
     </div>
+    <div class="envelope-options-label" id="envelopeOptionsLabel">开场信封</div>
+    <div id="envelopeOptions" class="shape-options envelope-options" role="group" aria-labelledby="envelopeOptionsLabel"></div>
     <div class="fieldrow">
       <div><label for="to">收件人</label><input id="to" maxlength="20"></div>
       <div><label for="from">署名（选填）</label><input id="from" maxlength="20"></div>
@@ -770,6 +979,14 @@ body.photo-moment .shade{background:linear-gradient(90deg,#100b1a99,#20162526 47
     <div class="photo-fields" role="group" aria-labelledby="photoLabel">
       <div class="photo-fields-head"><span id="photoLabel">放映照片</span><span id="photoCount"></span></div>
       <div id="photoThumbs" class="photo-thumbs"></div>
+      <div id="photoDetail" class="photo-detail" hidden>
+        <label for="photoTitle">照片标题 <span id="photoDetailNumber"></span></label>
+        <input id="photoTitle" maxlength="26">
+        <label for="photoNote">这张照片的祝福</label>
+        <textarea id="photoNote" rows="2" maxlength="150"></textarea>
+        <div class="photo-frame-label" id="photoFrameLabel">相框样式</div>
+        <div class="photo-frame-options" id="photoFrameOptions" role="group" aria-labelledby="photoFrameLabel"></div>
+      </div>
       <button type="button" class="ghost" id="pickPhotos">添加照片</button>
       <input type="file" id="photoFiles" accept="image/*" multiple hidden>
       <p id="photoStatus" role="status"></p>
@@ -787,9 +1004,33 @@ body.photo-moment .shade{background:linear-gradient(90deg,#100b1a99,#20162526 47
     <div class="sheethead"><h2 id="designTitle">布景与树形</h2><button type="button" class="ico" id="closeDesign" aria-label="关闭布景">×</button></div>
     <div class="select-title" id="stagesLabel">动态背景</div><div id="stageOptions" class="stage-options" role="group" aria-labelledby="stagesLabel"></div>
     <div class="background-tools" id="backgroundTools" hidden>
-      <img id="backgroundThumb" alt="">
-      <button type="button" class="ghost" id="replaceBackground">替换照片</button>
-      <button type="button" class="ghost" id="removeBackground">移除</button>
+      <div class="background-actions">
+        <img id="backgroundThumb" alt="">
+        <button type="button" class="ghost" id="replaceBackground">替换照片</button>
+        <button type="button" class="ghost" id="removeBackground">移除</button>
+      </div>
+      <details id="mobileFrameEditor" class="mobile-frame-editor" hidden>
+        <summary>手机取景</summary>
+        <div class="mobile-frame-controls">
+          <div id="mobileBackdropPreview" class="mobile-backdrop-preview" role="group" tabindex="0" aria-label="手机背景预览" aria-describedby="mobileBackdropHelp">
+            <img id="mobileBackdropFill" class="background-fill" alt="">
+            <img id="mobileBackdropPhoto" class="framed-backdrop" alt="">
+            <div class="mobile-frame-ink" aria-hidden="true">
+              <span class="mobile-frame-tree"></span><span class="mobile-frame-letter"></span>
+            </div>
+          </div>
+          <div class="mobile-frame-settings">
+            <div class="mobile-frame-layout" role="group" aria-label="手机构图">
+              <button type="button" data-photo-layout="person" aria-pressed="true">人物优先</button>
+              <button type="button" data-photo-layout="center" aria-pressed="false">星树居中</button>
+            </div>
+            <label for="mobileBackdropZoom">照片缩放</label>
+            <input id="mobileBackdropZoom" type="range" min="0" max="1.9" step="0.01" value="1">
+            <button type="button" class="ghost" id="resetMobileFrame">恢复取景</button>
+            <p id="mobileBackdropHelp">拖动照片或用方向键微调，让脸避开树和祝福文字。</p>
+          </div>
+        </div>
+      </details>
     </div>
     <input type="file" id="backgroundFile" accept="image/*" hidden>
     <p id="backgroundStatus" role="status" hidden></p>
@@ -853,7 +1094,8 @@ const PRESET = (() => {
 const settings = {
   stages:{terminal:'星光终端',aurora:'流动极光',portal:'时空星门',orbit:'深空星环',custom:'自定义照片'},
   shapes:{fir:'霜枝冷杉',crown:'叠冠银杉',spire:'螺旋星塔'},
-  palettes:{frost:['霜青',0x9dd7c9],rose:['玫瑰金',0xf09eb2],ice:['冰蓝',0x82bfff],gold:['暖金',0xf6c776],violet:['星雾紫',0xc09ae9]}
+  palettes:{frost:['霜青',0x9dd7c9],rose:['玫瑰金',0xf09eb2],ice:['冰蓝',0x82bfff],gold:['暖金',0xf6c776],violet:['星雾紫',0xc09ae9]},
+  envelopes:{aurora:'极光信封',wax:'绒金蜡封',frost:'霜夜银笺',orbit:'星轨密函'}
 };
 const DEFAULTS = {...PRESET};
 
@@ -909,7 +1151,7 @@ const gateCircle=Array.from({length:85},(_,i)=>{
   return [Math.cos(angle),Math.sin(angle),angle];
 });
 function resizeAtmosphere(quality=1){
-  const scale=Math.min(.76,840/Math.max(innerWidth,innerHeight));
+  const scale=Math.min(.76,840/Math.max(innerWidth,innerHeight))*(quality<.8?.83:1);
   const w=Math.max(1,Math.round(innerWidth*scale)),h=Math.max(1,Math.round(innerHeight*scale));
   const mobile=innerHeight>innerWidth&&innerWidth<900;
   art.quality=quality;
@@ -1116,7 +1358,8 @@ function refreshConsole() {
   ]);
 }
 function drawAtmosphere(t,cover=false){
-  const needsCurtain=cover||art.stage==='terminal'||art.stage==='aurora';
+  const coverCurtain=cover&&!(art.mobile&&protectBackdropPortrait());
+  const needsCurtain=coverCurtain||art.stage==='terminal'||art.stage==='aurora';
   const interval=motionLite?1/15:needsCurtain||art.quality<.76?1/30:1/60;
   if(art.last<0||art.interval!==interval){art.last=t;art.interval=interval;}
   else{
@@ -1127,7 +1370,7 @@ function drawAtmosphere(t,cover=false){
   air.clearRect(0,0,art.w,art.h);
   const time=t*(motionLite?.54:1);
   paintStars(time,cover?1.08:art.stage==='aurora'?.71:1);
-  if(cover)curtain(time,'aurora');
+  if(coverCurtain)curtain(time,'aurora');
   else if(art.stage==='terminal')terminal(time);
   else if(art.stage==='aurora')curtain(time,'aurora');
   else if(art.stage==='portal')starGate(time);
@@ -1147,13 +1390,22 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, .1, 320);
 const treeGroup = new THREE.Group();
 scene.add(treeGroup);
+let studioMap;
+function rebuildStudioLighting(){
+  const room=new RoomEnvironment();
+  const pmrem=new THREE.PMREMGenerator(renderer);
+  try{
+    const next=pmrem.fromScene(room,.035);
+    studioMap?.dispose();
+    studioMap=next;
+    scene.environment=studioMap.texture;
+  }finally{
+    room.dispose();
+    pmrem.dispose();
+  }
+}
 await nextPaint();
-const studio = new RoomEnvironment();
-const pmrem = new THREE.PMREMGenerator(renderer);
-const studioMap = pmrem.fromScene(studio, .035);
-scene.environment = studioMap.texture;
-studio.dispose();
-pmrem.dispose();
+rebuildStudioLighting();
 await nextPaint();
 const skylight = new THREE.HemisphereLight(0xffe5cc, 0x465f70, 1.34);
 const rimLight = new THREE.DirectionalLight(0xffbdbe, 2.35);
@@ -1265,6 +1517,8 @@ const glowMap = glowTexture();
 /* Every bough splits into sprays. Each needle has a shaded ridge, a silvery
    tip, and a dark root. A single mesh draws the entire fir. */
 const needles = {positions: [], colors: [], index: [], sparse:[]};
+const needleLevels=[];
+let needleFloor=Infinity;
 const stars = {home: [], orbit: [], seed: [], colors: [], size: [], source: []};
 const pendantSites = [];
 const needleBase = new THREE.Color(0x164238);
@@ -1302,6 +1556,7 @@ function growNeedle(root, direction, length, width, shade, snowy) {
   const right = ridge.clone().sub(across);
   ridge.y += width;
   const tip = root.clone().addScaledVector(direction, length);
+  needleFloor=Math.min(needleFloor,root.y,left.y,right.y,ridge.y,tip.y);
   const edge = juniper.clone().lerp(silver, shade*.72).multiplyScalar(.62+.38*shade);
   const top = snowy ? frost : silver;
   const center = edge.clone().lerp(top, snowy?.66:.18);
@@ -1314,6 +1569,7 @@ function growNeedle(root, direction, length, width, shade, snowy) {
 }
 for (let level=0; level<13; level++) {
   if (level % 2) await nextPaint();
+  needleFloor=Infinity;
   const h = .036 + level * .0758;
   const radius = TREE_R * (1-h)**1.06;
   const whorl = Math.round(14 - h*8);
@@ -1365,6 +1621,8 @@ for (let level=0; level<13; level++) {
       pendantSites.push({anchor, radius: (.24+rand()*.28)*(1.09-.49*h), length:.19+rand()*.46, kind:(level+b*2)%5});
     }
   }
+  // Match the lowest possible start of the needle's reveal in the vertex shader.
+  needleLevels.push({start:clamp(needleFloor/TREE_H+.5,0,1)-.112,full:needles.index.length,light:needles.sparse.length});
 }
 // The sparkling mantle remains visible even on a nearly edge-on bough.
 for (let i=0;i<3200;i++) {
@@ -1419,6 +1677,17 @@ const leafMaterial = new THREE.ShaderMaterial({
 const fir = new THREE.Mesh(leafGeo,leafMaterial);
 treeGroup.add(fir);
 needles.positions.length = needles.colors.length = needles.index.length = needles.sparse.length = 0;
+
+function updateNeedleRange(growth){
+  let count=0;
+  for(let i=needleLevels.length-1;i>=0;i--){
+    const level=needleLevels[i];
+    if(growth<=level.start)continue;
+    count=leafGeo.index===leafLight?level.light:level.full;
+    break;
+  }
+  if(leafGeo.drawRange.count!==count)leafGeo.setDrawRange(0,count);
+}
 
 const moteGeo = new THREE.BufferGeometry();
 for (const [name,data,width] of [
@@ -1567,12 +1836,15 @@ for(const [i,site] of pendantSites.entries()){
       ornamentParts.set(key,batch);
     }
     mesh.updateMatrix();
-    return {batch,index:batch.count++,local:mesh.matrix.clone()};
+    return {batch,index:0,local:mesh.matrix.clone()};
   });
   pieces.push({group,anchor,instances,h:clamp(anchor.y/TREE_H+.5,0,1),phase:i*2.39996});
 }
+pieces.sort((a,b)=>a.h-b.h);
+for(const item of pieces)for(const part of item.instances)part.index=part.batch.count++;
 for(const batch of ornamentParts.values()){
   batch.mesh=new THREE.InstancedMesh(batch.geometry,batch.material,batch.count);
+  batch.mesh.count=0;
   batch.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
   batch.mesh.frustumCulled=false;
   treeGroup.add(batch.mesh);
@@ -1580,22 +1852,27 @@ for(const batch of ornamentParts.values()){
 await nextPaint();
 const ornamentMatrix=new THREE.Matrix4();
 function placeOrnaments(growth,intact,time) {
-  const visible=growth>0&&intact>.015;
-  for(const batch of ornamentParts.values())batch.mesh.visible=visible;
-  if(!visible)return;
-  for(const item of pieces){
-    const {group,anchor,h,phase,instances}=item;
-    const scale=THREE.MathUtils.smoothstep(growth,h-.03,h+.072)*intact;
-    group.scale.setScalar(Math.max(.0001,scale));
-    group.rotation.z=.028*Math.sin(time*.74+phase);
-    deformPoint(anchor,group.position);
-    group.updateMatrix();
-    for(const part of instances){
-      ornamentMatrix.multiplyMatrices(group.matrix,part.local);
-      part.batch.mesh.setMatrixAt(part.index,ornamentMatrix);
+  for(const batch of ornamentParts.values())batch.mesh.count=0;
+  if(growth>0&&intact>.015){
+    for(const {group,anchor,h,phase,instances} of pieces){
+      if(growth<=h-.03)break;
+      const scale=THREE.MathUtils.smoothstep(growth,h-.03,h+.072)*intact;
+      group.scale.setScalar(Math.max(.0001,scale));
+      group.rotation.z=.028*Math.sin(time*.74+phase);
+      deformPoint(anchor,group.position);
+      group.updateMatrix();
+      for(const part of instances){
+        const mesh=part.batch.mesh;
+        ornamentMatrix.multiplyMatrices(group.matrix,part.local);
+        mesh.setMatrixAt(part.index,ornamentMatrix);
+        mesh.count=part.index+1;
+      }
     }
   }
-  for(const batch of ornamentParts.values())batch.mesh.instanceMatrix.needsUpdate=true;
+  for(const {mesh} of ornamentParts.values()){
+    mesh.visible=mesh.count>0;
+    if(mesh.visible)mesh.instanceMatrix.needsUpdate=true;
+  }
 }
 
 // A faceted double-sided celestial star holds its silhouette while the inner
@@ -1727,6 +2004,15 @@ await nextPaint();
 const maxOrbitPhotos=6;
 const maxJpegBytes=225000;
 const storedPhotoPrefix='data:image/jpeg;base64,';
+const photoFrameNames={rose:'粉金细框',ice:'冰蓝折角',paper:'复古相纸',violet:'星紫光框',noir:'墨金镜框'};
+const defaultPhotoWords=[
+  ['此刻留给你','想把这个瞬间留进冬天。\n下次见面，再一起说起它。'],
+  ['一路有光','愿你在往前走的每一天，\n都能遇到值得停下来看的风景。'],
+  ['把日子收好','一些小小的快乐，值得在很久以后再翻出来。'],
+  ['给未来的你','愿你记得那些开心到忘记看时间的日子。'],
+  ['慢一点也好','忙碌的日子里，也给自己留一点发呆的时间。'],
+  ['下次见','希望下一个冬天，我们又有新的照片可以翻。']
+];
 const photosLayer=document.getElementById('memoryGallery');
 const photoViewer=document.getElementById('photoViewer');
 const viewPhoto=document.getElementById('viewPhoto');
@@ -1735,6 +2021,7 @@ const previousPhoto=document.getElementById('previousPhoto');
 const nextPhoto=document.getElementById('nextPhoto');
 let orbitPhotos=[];
 let photoDraft=null;
+let photoDraftIndex=0;
 let photoStorageKey='';
 let photoWork=0;
 let viewedPhoto=0;
@@ -1747,7 +2034,22 @@ function validJpegPhoto(item,maxBytes){
   return {src,width,height};
 }
 function validPhotos(value){
-  return Array.isArray(value)?value.map(item=>validJpegPhoto(item,maxJpegBytes)).filter(Boolean).slice(0,maxOrbitPhotos):[];
+  if(!Array.isArray(value))return [];
+  const photos=[];
+  for(const item of value){
+    const photo=validJpegPhoto(item,maxJpegBytes);
+    if(!photo)continue;
+    photos.push({...photo,
+      title:typeof item.title==='string'?item.title.slice(0,26):'',
+      note:typeof item.note==='string'?item.note.slice(0,150):'',
+      frame:Object.hasOwn(photoFrameNames,item.frame)?item.frame:'rose'});
+    if(photos.length===maxOrbitPhotos)break;
+  }
+  return photos;
+}
+function wordsForPhoto(photo,index){
+  const fallback=defaultPhotoWords[index%defaultPhotoWords.length];
+  return {title:photo?.title?.trim()||fallback[0],note:photo?.note?.trim()||fallback[1]};
 }
 
 function showPhoto(index){
@@ -1774,9 +2076,7 @@ photoViewer.addEventListener('close',()=>viewPhoto.removeAttribute('src'));
 function refreshOrbitPhotos(){
   const label=document.querySelector('button[data-mode="SCATTER"]');
   if(label)label.textContent=orbitPhotos.length?'散开看照片':'散开';
-  if(STATE.mode==='SCATTER'){
-    els.hint.textContent=orbitPhotos.length?'轻点照片放大　·　点「星树」返回':'星尘绕行中　·　点「星树」重新聚合';
-  }
+  if(STATE.mode==='SCATTER')refreshModeHint();
   rebuildMemoryGallery(orbitPhotos);
 }
 function initOrbitPhotos(draftKey){
@@ -1789,6 +2089,7 @@ function initOrbitPhotos(draftKey){
     }catch{}
     document.getElementById('pickPhotos').onclick=()=>document.getElementById('photoFiles').click();
     document.getElementById('photoFiles').onchange=addOrbitPhotos;
+    initPhotoDetails();
     els.dialog.addEventListener('close',()=>{
       photoDraft=null;photoWork++;
       togglePhotoBusy(false);
@@ -1800,7 +2101,44 @@ function initOrbitPhotos(draftKey){
 function togglePhotoBusy(busy){
   for(const id of ['pickPhotos','save','done'])document.getElementById(id).disabled=busy;
 }
-function drawPhotoDraft(message='散开后，照片会一张张横向滑过。'){
+function showPhotoDraftDetail(index){
+  photoDraftIndex=clamp(index,0,Math.max(0,photoDraft.length-1));
+  const photo=photoDraft[photoDraftIndex];
+  document.getElementById('photoDetail').hidden=!photo;
+  for(const [i,button] of [...document.querySelectorAll('#photoThumbs .photo-pick')].entries()){
+    button.setAttribute('aria-pressed',String(i===photoDraftIndex));
+  }
+  if(!photo)return;
+  const title=document.getElementById('photoTitle'),note=document.getElementById('photoNote');
+  const [defaultTitle,defaultNote]=defaultPhotoWords[photoDraftIndex];
+  document.getElementById('photoDetailNumber').textContent='（第 '+(photoDraftIndex+1)+' 张）';
+  title.value=photo.title||'';title.placeholder=defaultTitle;
+  note.value=photo.note||'';note.placeholder=defaultNote;
+  reflectPhotoFrameChoice();
+}
+function reflectPhotoFrameChoice(){
+  const frame=photoDraft[photoDraftIndex]?.frame||'rose';
+  for(const button of document.querySelectorAll('#photoFrameOptions button')){
+    button.setAttribute('aria-pressed',String(button.dataset.frame===frame));
+  }
+}
+function updatePhotoDraft(key,value){
+  const photo=photoDraft?.[photoDraftIndex];
+  if(photo&&photo[key]!==value)photoDraft[photoDraftIndex]={...photo,[key]:value};
+}
+function initPhotoDetails(){
+  const title=document.getElementById('photoTitle'),note=document.getElementById('photoNote');
+  title.oninput=()=>updatePhotoDraft('title',title.value);
+  note.oninput=()=>updatePhotoDraft('note',note.value);
+  const options=document.getElementById('photoFrameOptions');
+  for(const [frame,name] of Object.entries(photoFrameNames)){
+    const button=document.createElement('button');
+    button.type='button';button.dataset.frame=frame;button.textContent=name;
+    button.onclick=()=>{updatePhotoDraft('frame',frame);reflectPhotoFrameChoice();};
+    options.append(button);
+  }
+}
+function drawPhotoDraft(message='点缩略图，为每张照片写祝福、选相框。'){
   const thumbs=document.getElementById('photoThumbs');
   thumbs.replaceChildren();
   document.getElementById('photoCount').textContent=photoDraft.length+' / '+maxOrbitPhotos;
@@ -1810,19 +2148,25 @@ function drawPhotoDraft(message='散开后，照片会一张张横向滑过。')
     tile.className='photo-thumb';
     const image=new Image();
     image.src=photo.src;image.alt='';image.decoding='async';
+    const pick=document.createElement('button');
+    pick.type='button';pick.className='photo-pick';pick.setAttribute('aria-label','编辑第 '+(index+1)+' 张照片');
+    pick.onclick=()=>showPhotoDraftDetail(index);pick.append(image);
     const remove=document.createElement('button');
-    remove.type='button';remove.textContent='×';
+    remove.type='button';remove.className='photo-remove';remove.textContent='×';
     remove.setAttribute('aria-label','移除第 '+(index+1)+' 张照片');
     remove.onclick=()=>{
       photoDraft.splice(index,1);
+      if(index<photoDraftIndex)photoDraftIndex--;
       drawPhotoDraft();
-      (thumbs.querySelectorAll('button')[index]||thumbs.querySelector('button')||document.getElementById('pickPhotos')).focus();
+      (thumbs.querySelector('.photo-pick[aria-pressed="true"]')||document.getElementById('pickPhotos')).focus();
     };
-    tile.append(image,remove);thumbs.append(tile);
+    tile.append(pick,remove);thumbs.append(tile);
   });
+  showPhotoDraftDetail(photoDraftIndex);
 }
 function openPhotoDraft(){
   photoDraft=[...orbitPhotos];
+  photoDraftIndex=0;
   drawPhotoDraft();
 }
 function savePhotoDraft(){
@@ -1885,15 +2229,19 @@ async function addOrbitPhotos(event){
   try{
     for(const file of files){
       if(prepared.length>=available)break;
-      try{prepared.push(await preparePhoto(file,maxJpegBytes,[[1240,.86],[1050,.76],[850,.68],[650,.54]]));}
+      try{
+        const photo=await preparePhoto(file,maxJpegBytes,[[1240,.86],[1050,.76],[850,.68],[650,.54]]);
+        prepared.push({...photo,title:'',note:'',frame:'rose'});
+      }
       catch{failed++;}
       if(work!==photoWork)return;
     }
+    if(prepared.length)photoDraftIndex=photoDraft.length;
     photoDraft.push(...prepared);
     const messages=[];
     if(failed)messages.push(failed+' 张照片无法读取，请试试 JPG、PNG 或 WebP。');
     if(prepared.length+failed<files.length)messages.push('已放满 6 张照片。');
-    drawPhotoDraft(messages.join(' ')||'照片已就绪，打开贺卡后点「散开看照片」。');
+    drawPhotoDraft(messages.join(' ')||'已添加。点选照片可写专属祝福。');
   }finally{
     if(work===photoWork)togglePhotoBusy(false);
   }
@@ -1938,10 +2286,31 @@ scene.add(memoryDust);
 
 const memoryDuration=3.2;
 const memoryBoxTarget=new THREE.Vector4();
-let memoryStage=null, memoryFrames=[], memoryCount=null, memoryPause=null;
+const memoryWords=document.getElementById('memoryWords');
+const memoryTitle=document.getElementById('memoryTitle');
+const memoryWish=document.getElementById('memoryWish');
+let memoryStage=null, memoryFrames=[], memoryBacks=[], memoryStack=null, memoryCount=null, memoryPause=null;
 let memoryIndex=-1, memoryTimer=0, memoryPulse=0, memoryOpacity=-1;
 let memoryPaused=motionLite, memorySlide=null, memoryQueued=0;
 let memorySwipe=null;
+let giftStoryAllowed=giftView,giftPhotoStart=Infinity,giftOnePass=false,giftPhotoHold=memoryDuration;
+
+function scheduleGiftPhotos(){
+  if(giftStoryAllowed&&orbitPhotos.length&&STATE.mode==='TREE'){
+    giftPhotoStart=vars.seconds.value+clamp(4.4+letter.message.length*.045,5.4,12);
+  }
+}
+function cancelGiftPhotos(){
+  giftStoryAllowed=false;giftPhotoStart=Infinity;giftOnePass=false;
+}
+function startGiftPhotos(time){
+  if(time<giftPhotoStart)return;
+  giftPhotoStart=Infinity;
+  if(STATE.mode!=='TREE'||!memoryFrames.length)return;
+  giftOnePass=true;memoryPaused=false;
+  reflectMemoryPause();selectMemoryPhoto(0);
+  setMode('SCATTER',true);
+}
 
 function memoryControl(label,glyph,action){
   const button=document.createElement('button');
@@ -1959,35 +2328,60 @@ function measureMemoryFrame(){
   if(!frame||photosLayer.hidden)return;
   const bounds=memoryStage.getBoundingClientRect();
   const width=frame.offsetWidth,height=frame.offsetHeight;
+  memoryStage.style.setProperty('--photo-width',width+'px');
   memoryStage.style.setProperty('--photo-height',height+'px');
   memoryBoxTarget.set(
     (2*bounds.left+bounds.width)/innerWidth-1,1-(2*bounds.top+bounds.height)/innerHeight,
     2*width/innerWidth,2*height/innerHeight);
   if(!memoryDust.visible)memoryDust.material.uniforms.box.value.copy(memoryBoxTarget);
 }
+function paintMemoryWords(index){
+  const {title,note}=wordsForPhoto(orbitPhotos[index],index);
+  memoryTitle.textContent=title;memoryWish.textContent=note;
+  giftPhotoHold=clamp(memoryDuration+note.length*.026,memoryDuration,6.5);
+  if(!memoryWords.hidden)els.letter.scrollTop=0;
+  memoryBacks.forEach((back,layer)=>{back.dataset.frame=memoryFrames[(index+layer+1)%memoryFrames.length].dataset.frame;});
+}
 function stopMemorySlide(){
   if(!memorySlide)return;
-  const {prior,exit,enter}=memorySlide;
+  const {prior,exit,enter,stack,words}=memorySlide;
   memorySlide=null;
   prior.classList.remove('leaving');
   enter.onfinish=null;
-  exit.cancel();enter.cancel();
+  exit.cancel();enter.cancel();stack?.cancel();words?.cancel();
 }
 function slideMemoryFrames(prior,current,direction){
-  const farEdge=(memoryStage.clientWidth+Math.max(prior.offsetWidth,current.offsetWidth))/2+24;
-  const shifted=offset=>({transform:`translate3d(calc(${offset}px - 50%),-50%,0)`});
-  const center=shifted(0);
-  const animation={duration:470,easing:'cubic-bezier(.40,0,.20,1)',fill:'both'};
+  const oldW=prior.offsetWidth,oldH=prior.offsetHeight;
+  const width=current.offsetWidth,height=current.offsetHeight;
+  const farEdge=(memoryStage.clientWidth+oldW)/2+28;
+  const startScale=Math.min(.948,oldW/width*.95,oldH/height*.95);
+  const pose=(x,y,turn,scale)=>`translate3d(calc(${x}px - 50%),calc(${y}px - 50%),0) rotate(${turn}deg) scale(${scale})`;
+  const center=pose(0,0,0,1);
+  const animation={duration:510,easing:'cubic-bezier(.39,0,.22,1)',fill:'both'};
   prior.classList.add('leaving');
-  const exit=prior.animate([center,shifted(-direction*farEdge)],animation);
-  const enter=current.animate([shifted(direction*farEdge),center],animation);
-  memorySlide={prior,exit,enter};
+  const exit=prior.animate([
+    {transform:center,opacity:1},
+    {transform:pose(-direction*farEdge,9,-direction*5,.99),opacity:.12}
+  ],animation);
+  const enter=current.animate([
+    {transform:pose(direction*12,9,direction*3,startScale),opacity:.66},
+    {transform:center,opacity:1}
+  ],animation);
+  const stack=memoryStack.animate([
+    {transform:`translate3d(-50%,-50%,0) scale(${oldW/width},${oldH/height})`},
+    {transform:'translate3d(-50%,-50%,0)'}
+  ],animation);
+  const words=memoryWords.hidden?null:memoryWords.animate([
+    {transform:`translate3d(${direction*13}px,0,0)`,opacity:.18},
+    {transform:'translate3d(0,0,0)',opacity:1}
+  ],{duration:440,easing:'ease-out'});
+  memorySlide={prior,exit,enter,stack,words};
   enter.onfinish=()=>{
     if(memorySlide?.enter!==enter)return;
     stopMemorySlide();
     const queued=memoryQueued;
     memoryQueued=0;
-    if(queued&&!photosLayer.inert&&!photoViewer.open)moveMemoryPhoto(queued);
+    if(queued&&!photosLayer.inert&&!sceneDialogOpen())moveMemoryPhoto(queued);
   };
 }
 function moveMemoryPhoto(direction){
@@ -2014,6 +2408,7 @@ function selectMemoryPhoto(index,direction=0){
   current.removeAttribute('aria-hidden');current.tabIndex=0;
   memoryCount.textContent=(next+1)+' / '+length;
   memoryPulse=1;
+  paintMemoryWords(next);
   measureMemoryFrame();
   if(prior&&direction&&!motionLite&&!photosLayer.hidden)slideMemoryFrames(prior,current,direction);
   if(focused)current.focus({preventScroll:true});
@@ -2021,7 +2416,7 @@ function selectMemoryPhoto(index,direction=0){
 function rebuildMemoryGallery(photos){
   stopMemorySlide();
   photosLayer.replaceChildren();
-  memoryIndex=-1;memoryQueued=0;memorySwipe=null;memoryFrames=[];
+  memoryIndex=-1;memoryQueued=0;memorySwipe=null;memoryFrames=[];memoryBacks=[];
   if(!photos.length)return;
   memoryStage=document.createElement('div');
   memoryStage.className='memory-stage';
@@ -2031,6 +2426,13 @@ function rebuildMemoryGallery(photos){
     moveMemoryPhoto(event.key==='ArrowLeft'?-1:1);
   };
   const viewport=document.createElement('div');viewport.className='memory-viewport';
+  memoryStack=document.createElement('div');memoryStack.className='memory-stack';
+  memoryStack.setAttribute('aria-hidden','true');
+  for(let layer=0;layer<Math.min(2,photos.length-1);layer++){
+    const back=document.createElement('div');back.className='memory-back';
+    memoryStack.append(back);memoryBacks.push(back);
+  }
+  viewport.append(memoryStack);
   viewport.addEventListener('touchstart',event=>{
     const frame=event.target.closest('.memory-print.current');
     const touch=event.touches[0];
@@ -2054,10 +2456,12 @@ function rebuildMemoryGallery(photos){
   memoryFrames=photos.map((photo,index)=>{
     const button=memoryControl('放大第 '+(index+1)+' 张照片','',()=>showPhoto(index));
     button.className='memory-print';button.tabIndex=-1;
+    button.dataset.frame=photo.frame;
     button.setAttribute('aria-hidden','true');
     button.style.setProperty('--photo-ratio',photo.width/photo.height);
     const image=new Image();
-    image.alt='';image.decoding='async';image.draggable=false;image.src=photo.src;
+    image.alt='';image.width=photo.width;image.height=photo.height;
+    image.decoding='async';image.draggable=false;image.src=photo.src;
     button.append(image);viewport.append(button);
     return button;
   });
@@ -2079,10 +2483,17 @@ function rebuildMemoryGallery(photos){
 photoViewer.addEventListener('close',()=>selectMemoryPhoto(viewedPhoto));
 
 function animateMemoryGallery(dt){
+  startGiftPhotos(vars.seconds.value);
   if(!memoryFrames.length&&!memoryDust.visible)return;
   const amount=memoryFrames.length?THREE.MathUtils.smoothstep(vars.scatter.value,.23,.90):0;
   vars.photoMood.value=amount;
   document.body.classList.toggle('photo-moment',amount>.11);
+  const showWords=amount>.30;
+  if(memoryWords.hidden===showWords){
+    memoryWords.hidden=!showWords;
+    els.letter.classList.toggle('memory-letter',showWords);
+    els.letter.scrollTop=0;
+  }
   const visible=amount>.015;
   const canUse=STATE.mode==='SCATTER'&&amount>.70;
   if(photosLayer.inert===canUse)photosLayer.inert=!canUse;
@@ -2095,11 +2506,18 @@ function animateMemoryGallery(dt){
   if(!visible)return;
   const opacity=Math.round(100*THREE.MathUtils.smoothstep(amount,.12,.94));
   if(opacity!==memoryOpacity){memoryOpacity=opacity;photosLayer.style.opacity=opacity/100;}
-  const focus=document.activeElement;
-  const keyboard=photosLayer.contains(focus)&&focus.matches(':focus-visible');
-  if(canUse&&memoryFrames.length>1&&!memoryPaused&&!memorySwipe&&!keyboard&&!photoViewer.open&&!els.dialog?.open&&!designDialog?.open){
-    memoryTimer+=dt;
-    if(memoryTimer>=memoryDuration&&!memorySlide)moveMemoryPhoto(1);
+  if(canUse&&(memoryFrames.length>1||giftOnePass)&&!memoryPaused&&!memorySwipe){
+    const focus=document.activeElement;
+    const keyboard=photosLayer.contains(focus)&&focus.matches(':focus-visible');
+    if(!keyboard){
+      memoryTimer+=dt;
+      if(memoryTimer>=(giftOnePass?giftPhotoHold:memoryDuration)&&!memorySlide){
+        if(giftOnePass&&memoryIndex===memoryFrames.length-1){
+          giftOnePass=false;
+          setMode('TREE',true);
+        }else moveMemoryPhoto(1);
+      }
+    }
   }
   memoryPulse*=Math.exp(-dt*2.3);
   const ink=memoryDust.material.uniforms;
@@ -2111,32 +2529,168 @@ function animateMemoryGallery(dt){
 }
 
 const backdropImage=document.getElementById('customBackdrop');
+const backdropFill=document.getElementById('customBackdropFill');
+const backdropPreview=document.getElementById('mobileBackdropPreview');
+const previewImage=document.getElementById('mobileBackdropPhoto');
+const previewFill=document.getElementById('mobileBackdropFill');
+const mobileFrameEditor=document.getElementById('mobileFrameEditor');
+const mobileZoom=document.getElementById('mobileBackdropZoom');
 const maxBackdropBytes=620000;
 const backdropFormats=[[1960,.89],[1600,.81],[1320,.74],[980,.62]];
+const defaultMobileFrame={layout:'person',panX:0,panY:0,zoom:1};
 let backdropPhoto=null;
+let backdropFrame={...defaultMobileFrame};
 let backdropStorageKey='';
 let lastPresetBackdrop='terminal';
 let backdropBusy=false;
+let backdropLayoutFrame=0;
+let backdropStageRevision=0;
+
+function readMobileFrame(value){
+  return {
+    layout:value?.layout==='center'?'center':'person',
+    panX:Number.isFinite(value?.panX)?clamp(value.panX,-1,1):0,
+    panY:Number.isFinite(value?.panY)?clamp(value.panY,-1,1):0,
+    zoom:Number.isFinite(value?.zoom)?clamp(value.zoom,0,1.9):1
+  };
+}
+function backdropPayload(){
+  return backdropPhoto?{...backdropPhoto,mobileFrame:backdropFrame}:null;
+}
+function protectBackdropPortrait(){
+  return art.stage==='custom'&&!!backdropPhoto&&backdropFrame.layout==='person';
+}
+function mobileBackdropBox(width,height){
+  const fit=Math.min(width/backdropPhoto.width,height/backdropPhoto.height);
+  const cover=Math.max(width/backdropPhoto.width,height/backdropPhoto.height);
+  const person=backdropFrame.layout==='person';
+  const normal=person?Math.min(cover,fit*1.22):cover;
+  const zoom=backdropFrame.zoom;
+  const scale=zoom<=1?fit*.82+(normal-fit*.82)*zoom:normal*zoom;
+  const w=backdropPhoto.width*scale,h=backdropPhoto.height*scale;
+  const roomX=Math.abs(width-w)*.5+.19*Math.min(width,w);
+  const roomY=Math.abs(height-h)*.5+.24*Math.min(height,h);
+  let top=(height-h)*.5;
+  if(person)top=h>height?Math.max(top*.32,-height*.075):Math.max(0,height*.34-h*.5);
+  return {w,h,roomX,roomY,x:(width-w)*.5+roomX*backdropFrame.panX,y:top+roomY*backdropFrame.panY};
+}
+function placeMobileBackdrop(image,fill,width,height){
+  const {w,h,x,y}=mobileBackdropBox(width,height);
+  image.style.width=w+'px';image.style.height=h+'px';
+  image.style.transform=`translate3d(${x}px,${y}px,0)`;
+  const exposed=x>.5||y>.5||x+w<width-.5||y+h<height-.5;
+  image.classList.toggle('has-photo-edges',exposed);
+  fill.classList.toggle('has-photo-edges',exposed);
+}
+function layoutMobileBackdrop(){
+  if(!backdropPhoto)return;
+  const mobile=innerHeight>innerWidth&&innerWidth<900;
+  backdropImage.classList.toggle('framed-backdrop',mobile);
+  if(mobile)placeMobileBackdrop(backdropImage,backdropFill,innerWidth,innerHeight);
+  else{
+    backdropImage.removeAttribute('style');
+    backdropImage.classList.remove('has-photo-edges');
+    backdropFill.classList.remove('has-photo-edges');
+  }
+  if(backdropPreview&&mobileFrameEditor.open){
+    backdropPreview.style.setProperty('--preview-ratio',mobile?innerWidth/innerHeight:9/19.5);
+    if(backdropPreview.clientWidth&&backdropPreview.clientHeight){
+      placeMobileBackdrop(previewImage,previewFill,backdropPreview.clientWidth,backdropPreview.clientHeight);
+    }
+  }
+}
+function scheduleBackdropLayout(){
+  if(backdropLayoutFrame)return;
+  backdropLayoutFrame=requestAnimationFrame(()=>{
+    backdropLayoutFrame=0;
+    layoutMobileBackdrop();
+  });
+}
+function reflectMobileFrame(){
+  document.body.dataset.mobilePhotoLayout=backdropFrame.layout;
+  if(!giftView&&backdropPreview){
+    backdropPreview.dataset.photoLayout=backdropFrame.layout;
+    mobileZoom.value=backdropFrame.zoom;
+    for(const button of mobileFrameEditor.querySelectorAll('button[data-photo-layout]')){
+      button.setAttribute('aria-pressed',String(button.dataset.photoLayout===backdropFrame.layout));
+    }
+  }
+  scheduleBackdropLayout();
+  requestAnimationFrame(measureMemoryFrame);
+}
+function initMobileFrameEditor(){
+  let drag=null;
+  const preview=backdropPreview;
+  preview.onpointerdown=event=>{
+    if(!backdropPhoto||!event.isPrimary||event.button!==0)return;
+    const {roomX,roomY}=mobileBackdropBox(preview.clientWidth,preview.clientHeight);
+    drag={id:event.pointerId,x:event.clientX,y:event.clientY,roomX,roomY,panX:backdropFrame.panX,panY:backdropFrame.panY};
+    preview.setPointerCapture(event.pointerId);
+    preview.classList.add('dragging');
+  };
+  preview.onpointermove=event=>{
+    if(drag?.id!==event.pointerId)return;
+    backdropFrame.panX=clamp(drag.panX+(event.clientX-drag.x)/drag.roomX,-1,1);
+    backdropFrame.panY=clamp(drag.panY+(event.clientY-drag.y)/drag.roomY,-1,1);
+    scheduleBackdropLayout();
+  };
+  preview.onlostpointercapture=event=>{
+    if(drag?.id!==event.pointerId)return;
+    drag=null;
+    preview.classList.remove('dragging');
+    saveBackdrop();
+  };
+  const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+  preview.onkeydown=event=>{
+    const direction=directions[event.key];
+    if(!Array.isArray(direction)||!backdropPhoto)return;
+    event.preventDefault();
+    backdropFrame.panX=clamp(backdropFrame.panX+direction[0]*.06,-1,1);
+    backdropFrame.panY=clamp(backdropFrame.panY+direction[1]*.06,-1,1);
+    scheduleBackdropLayout();saveBackdrop();
+  };
+  for(const button of mobileFrameEditor.querySelectorAll('button[data-photo-layout]')){
+    button.onclick=()=>{
+      backdropFrame.layout=button.dataset.photoLayout;
+      reflectMobileFrame();saveBackdrop();
+    };
+  }
+  mobileZoom.oninput=()=>{
+    backdropFrame.zoom=Number(mobileZoom.value);
+    scheduleBackdropLayout();
+  };
+  mobileZoom.onchange=saveBackdrop;
+  document.getElementById('resetMobileFrame').onclick=()=>{
+    backdropFrame={...defaultMobileFrame,layout:backdropFrame.layout};
+    reflectMobileFrame();saveBackdrop();
+  };
+  mobileFrameEditor.addEventListener('toggle',scheduleBackdropLayout);
+  new ResizeObserver(scheduleBackdropLayout).observe(preview);
+}
 
 function setBackdropImage(){
-  backdropImage.hidden=!backdropPhoto;
-  if(backdropPhoto)backdropImage.src=backdropPhoto.src;
-  else backdropImage.removeAttribute('src');
+  for(const image of [backdropImage,backdropFill])image.hidden=!backdropPhoto;
+  for(const image of [backdropImage,backdropFill,previewImage,previewFill,document.getElementById('backgroundThumb')]){
+    if(!image||giftView&&!image.isConnected)continue;
+    if(backdropPhoto)image.src=backdropPhoto.src;
+    else{
+      image.removeAttribute('src');
+      image.classList.remove('has-photo-edges');
+    }
+  }
   const tools=document.getElementById('backgroundTools');
-  if(!tools)return;
-  tools.hidden=!backdropPhoto;
-  const thumb=document.getElementById('backgroundThumb');
-  if(backdropPhoto)thumb.src=backdropPhoto.src;
-  else thumb.removeAttribute('src');
+  if(tools)tools.hidden=!backdropPhoto;
+  reflectMobileFrame();
 }
 function initBackdrop(draftKey){
   backdropStorageKey=draftKey+':background';
-  backdropPhoto=validJpegPhoto(DEFAULTS.background,maxBackdropBytes);
+  let saved=DEFAULTS.background;
   if(!giftView){
     try{
       const value=localStorage.getItem(backdropStorageKey);
-      if(value!==null)backdropPhoto=validJpegPhoto(JSON.parse(value),maxBackdropBytes);
+      if(value!==null)saved=JSON.parse(value);
     }catch{}
+    initMobileFrameEditor();
     document.getElementById('backgroundFile').onchange=loadBackdrop;
     document.getElementById('replaceBackground').onclick=pickBackdrop;
     document.getElementById('removeBackground').onclick=()=>{
@@ -2148,6 +2702,8 @@ function initBackdrop(draftKey){
       showBackdropStatus('已移除背景照片。');
     };
   }
+  backdropPhoto=validJpegPhoto(saved,maxBackdropBytes);
+  backdropFrame=readMobileFrame(saved?.mobileFrame);
   setBackdropImage();
 }
 function pickBackdrop(){
@@ -2158,22 +2714,26 @@ function showBackdropStatus(message){
   status.textContent=message;status.hidden=!message;
 }
 function saveBackdrop(){
-  try{localStorage.setItem(backdropStorageKey,JSON.stringify(backdropPhoto));}catch{}
+  try{localStorage.setItem(backdropStorageKey,JSON.stringify(backdropPayload()));}catch{}
 }
 async function loadBackdrop(event){
   const input=event.currentTarget;
   const file=input.files[0];
   input.value='';
   if(!file||backdropBusy)return;
+  const stageAtStart=backdropStageRevision;
   backdropBusy=true;
   for(const id of ['replaceBackground','removeBackground'])document.getElementById(id).disabled=true;
   showBackdropStatus('正在准备背景照片…');
   try{
     backdropPhoto=await preparePhoto(file,maxBackdropBytes,backdropFormats);
+    backdropFrame={...defaultMobileFrame,layout:backdropFrame.layout};
     setBackdropImage();
     saveBackdrop();
-    selectAppearance('stages','custom');
-    showBackdropStatus('已应用，下载专属网页时会一同保存。');
+    if(backdropStageRevision===stageAtStart)selectAppearance('stages','custom');
+    const applied=appearance.stages==='custom';
+    if(applied)mobileFrameEditor.open=true;
+    showBackdropStatus(applied?'已应用，手机取景会随专属网页保存。':'照片已保存，可在「自定义照片」中使用。');
   }catch{
     showBackdropStatus('这张照片无法读取，请试试 JPG、PNG 或 WebP。');
   }finally{
@@ -2224,22 +2784,29 @@ function exportGift(){
   saveLetter();
   const clone=document.documentElement.cloneNode(true);
   const preset={...letter,appearance,photos:orbitPhotos};
-  if(appearance.stages==='custom'&&backdropPhoto)preset.background=backdropPhoto;
+  if(appearance.stages==='custom'&&backdropPhoto)preset.background=backdropPayload();
   const data=JSON.stringify(preset).replaceAll('<','\\u003c');
   clone.querySelector('#preset').textContent=data;
   clone.dataset.gift='true';
   clone.querySelector('#opening').outerHTML=openingMarkup;
+  clone.querySelector('#opening').dataset.envelope=appearance.envelopes;
   clone.querySelectorAll(authorControls).forEach(control=>control.remove());
   clone.querySelector('.dream-flight')?.remove();
   const photoLayer=clone.querySelector('#memoryGallery');
   photoLayer.replaceChildren();photoLayer.hidden=photoLayer.inert=true;
   photoLayer.removeAttribute('style');
   clone.querySelector('#viewPhoto').removeAttribute('src');
-  const background=clone.querySelector('#customBackdrop');
-  background.hidden=true;background.removeAttribute('src');
+  for(const background of clone.querySelectorAll('#customBackdrop,#customBackdropFill')){
+    background.hidden=true;background.removeAttribute('src');background.removeAttribute('style');
+    background.classList.remove('framed-backdrop','has-photo-edges');
+  }
   const body=clone.querySelector('body');
   body.classList.remove('growing','reveal','ui-hidden','photo-moment');delete body.dataset.mode;delete body.dataset.stage;
-  clone.querySelector('#letter').classList.remove('shown','focused');
+  delete body.dataset.mobilePhotoLayout;
+  clone.querySelector('#letter').classList.remove('shown','focused','memory-letter');
+  clone.querySelector('#memoryWords').hidden=true;
+  clone.querySelector('#memoryTitle').textContent='';
+  clone.querySelector('#memoryWish').textContent='';
   clone.querySelector('#gstatus').hidden=clone.querySelector('#gjewel').hidden=true;
   clone.querySelectorAll('dialog').forEach(dialog=>dialog.removeAttribute('open'));
   clone.querySelectorAll('button[data-mode]').forEach(btn=>
@@ -2267,25 +2834,31 @@ if(!giftView){
   document.getElementById('done').onclick=()=>{saveLetter();els.dialog.close();};
   document.getElementById('save').onclick=exportGift;
 }
-const appearance={stages:'aurora',shapes:'fir',palettes:'frost'};
+const appearance={stages:'aurora',shapes:'fir',palettes:'frost',envelopes:'aurora'};
 const appearanceKey=draftKey+':appearance';
-const settingGroups={stages:'stageOptions',shapes:'shapeOptions',palettes:'paletteOptions'};
-const settingButtons={stages:new Map(),shapes:new Map(),palettes:new Map()};
+const settingGroups={stages:'stageOptions',shapes:'shapeOptions',palettes:'paletteOptions',envelopes:'envelopeOptions'};
+const settingButtons=Object.fromEntries(Object.keys(settingGroups).map(group=>[group,new Map()]));
 function selectAppearance(group,key,persist=true) {
   if(!Object.hasOwn(settings[group],key))return;
   if(group==='stages'&&key==='custom'&&!backdropPhoto)return;
   appearance[group]=key;
   for(const [value,btn] of settingButtons[group])btn.setAttribute('aria-pressed',String(value===key));
   if(group==='stages'){
+    if(persist)backdropStageRevision++;
     art.stage=key;document.body.dataset.stage=key;art.last=-1;
     if(key!=='custom')lastPresetBackdrop=key;
+    if(mobileFrameEditor?.isConnected)mobileFrameEditor.hidden=key!=='custom';
+    if(key==='custom')scheduleBackdropLayout();
+    requestAnimationFrame(measureMemoryFrame);
   }else if(group==='shapes'){
     art.shape=key;shapeGoal.set(Number(key==='fir'),Number(key==='crown'),Number(key==='spire'));
-  }else{
+  }else if(group==='palettes'){
     art.palette=key;toneGoal.setHex(settings.palettes[key][1]);toneAmount=key==='frost'?0:1;
+  }else{
+    document.getElementById('opening').dataset.envelope=key;
   }
   if(persist){
-    refreshConsole();
+    if(group!=='envelopes')refreshConsole();
     try{localStorage.setItem(appearanceKey,JSON.stringify(appearance));}catch{}
   }
 }
@@ -2319,6 +2892,9 @@ for(const [group,id] of Object.entries(settingGroups)){
 vars.shapeMix.value.copy(shapeGoal);vars.treeTint.value.copy(toneGoal);vars.tintAmount.value=toneAmount;
 refreshConsole();
 const designDialog=document.getElementById('designDialog');
+function sceneDialogOpen(){
+  return els.dialog?.open||designDialog?.open||photoViewer.open;
+}
 if(designDialog){
   document.getElementById('design').onclick=()=>designDialog.showModal();
   document.getElementById('closeDesign').onclick=document.getElementById('returnScene').onclick=()=>designDialog.close();
@@ -2357,11 +2933,15 @@ const hintText={
 };
 els.hint.textContent=hintText.TREE;
 const modeButtons=[...document.querySelectorAll('button[data-mode]')];
-function setMode(mode){
+function refreshModeHint(){
+  els.hint.textContent=STATE.mode==='SCATTER'&&orbitPhotos.length?'轻点照片放大　·　点「星树」返回':hintText[STATE.mode];
+}
+function setMode(mode,scheduled=false){
+  if(!scheduled)cancelGiftPhotos();
   if(mode===STATE.mode)return;
   if(mode==='TREE'&&STATE.mode==='SCATTER'&&vars.scatter.value>.62)reformFromGalaxy();
   STATE.mode=mode;
-  els.hint.textContent=mode==='SCATTER'&&orbitPhotos.length?'轻点照片放大　·　点「星树」返回':hintText[mode];
+  refreshModeHint();
   document.body.dataset.mode=mode;
   els.letter.classList.toggle('focused',mode==='FOCUS');
   for(const btn of modeButtons)btn.setAttribute('aria-pressed',String(btn.dataset.mode===mode));
@@ -2381,8 +2961,13 @@ function cancelPhotoHold(){
   photoHold=0;
 }
 function gap(){
-  const [a,b]=[...pointers.values()];
+  const points=pointers.values();
+  const a=points.next().value,b=points.next().value;
   return Math.hypot(a.x-b.x,a.y-b.y);
+}
+function anchorPinch(){
+  cancelPhotoHold();
+  drag.pinched=true;drag.gap=Math.max(gap(),1);drag.cam=STATE.camZT;
 }
 canvas.onpointerdown=e=>{
   if(e.pointerType==='mouse'&&e.button!==0)return;
@@ -2400,7 +2985,7 @@ canvas.onpointerdown=e=>{
       },560);
     }
   }
-  if(pointers.size===2){cancelPhotoHold();drag.pinched=true;drag.gap=gap();drag.cam=STATE.camZT;}
+  if(pointers.size===2)anchorPinch();
   canvas.classList.add('dragging');
 };
 canvas.onpointermove=e=>{
@@ -2419,6 +3004,7 @@ canvas.onpointermove=e=>{
 function release(e,cancelled){
   if(!pointers.delete(e.pointerId))return;
   cancelPhotoHold();
+  if(pointers.size===2)anchorPinch();
   if(pointers.size)return;
   if(!cancelled&&drag&&!drag.pinched&&!drag.openedPhotos&&drag.distance<7&&performance.now()-drag.start<480)burstAtPixel(e.clientX,e.clientY);
   drag=null;STATE.dragging=false;canvas.classList.remove('dragging');
@@ -2431,7 +3017,7 @@ canvas.addEventListener('wheel',e=>{
   e.preventDefault();STATE.camZT=clamp(STATE.camZT*Math.exp(e.deltaY*.00092),41,89);
 },{passive:false});
 window.addEventListener('keydown',e=>{
-  if(!openingDone||els.dialog?.open||designDialog?.open||photoViewer.open||e.ctrlKey||e.altKey||e.metaKey||e.target.isContentEditable||/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;
+  if(!openingDone||sceneDialogOpen()||e.ctrlKey||e.altKey||e.metaKey||e.target.isContentEditable||/^(INPUT|TEXTAREA)$/.test(e.target.tagName))return;
   if(e.key.toLowerCase()==='h')document.body.classList.toggle('ui-hidden');
   const modes={'1':'TREE','2':'SCATTER','3':'FOCUS'};
   if(modes[e.key])setMode(modes[e.key]);
@@ -2508,7 +3094,6 @@ function onHand(lm,handLen) {
   STATE.palmYaw = GS.yaw;
   STATE.palmPitch = GS.pitch;
 
-  if(els.dialog?.open||designDialog?.open||photoViewer.open){gestureCandidate=null;return;}
   const extended= [12,16,20].filter(tip=>
     (dist(lm[tip],wrist)-dist(lm[tip-2],wrist))/handLen>.17).length;
   let g = null;
@@ -2635,7 +3220,7 @@ function startWorker(files) {
       pendingFrame=null;
       if(data.type==='frame-error'){handleTrackerError();return;}
       if(typeof data.ms==='number')window.__handMs=(window.__handMs||0)*.8+data.ms*.2;
-      if(cameraReady)acceptHand(data.hand);
+      if(cameraReady&&!document.hidden&&!sceneDialogOpen())acceptHand(data.hand);
     };
     worker.postMessage({type:'load',files},files.map(file=>file.buffer));
   });
@@ -2668,7 +3253,7 @@ function stopCamera() {
   pendingFrame=null;gestureCandidate=null;lastVideoTime=-1;lastHandAt=0;
   handButton.setAttribute('aria-pressed','false');
   handButton.title='开启摄像头手势';handButton.setAttribute('aria-label',handButton.title);
-  els.hint.textContent=hintText[STATE.mode];
+  refreshModeHint();
 }
 function handleTrackerError(){
   trackerWorker?.terminate();trackerWorker=null;
@@ -2717,7 +3302,8 @@ function queueCameraFrame(){
   const onFrame=now=>{
     frameRequest=0;
     if(!cameraReady)return;
-    if(!document.hidden)detect(now);
+    if(!document.hidden&&!sceneDialogOpen())detect(now);
+    else{gestureCandidate=null;STATE.hasHand=false;lastHandAt=0;}
     queueCameraFrame();
   };
   frameRequest=hasVideoCallback?video.requestVideoFrameCallback(onFrame):requestAnimationFrame(onFrame);
@@ -2990,12 +3576,12 @@ const burstSlots=Array.from({length:12},()=>{
       fireTintA:{value:new THREE.Color()},fireTintB:{value:new THREE.Color()}},
     vertexShader:burstVertex,fragmentShader:burstFragment
   });
+  const group=new THREE.Group();group.visible=false;
   const points=new THREE.Points(fireworkShapes[0].geometry,mat);
   points.frustumCulled=false;points.visible=false;
   const lift=halo(0xffcc99,1.15,.79),flash=halo(0xffc9ad,2.8,.5);
-  points.add(lift,flash);Object.assign(points.userData,{lift,flash});
-  scene.add(points);
-  return points;
+  group.add(points,lift,flash);scene.add(group);
+  return {group,points,ink:mat.uniforms,lift,flash,quiet:false};
 });
 
 const fireRay=new THREE.Raycaster(),firePointer=new THREE.Vector2();
@@ -3018,7 +3604,8 @@ const fireLanes={
   desktop:[[.16,.24],[.34,.15],[.53,.27],[.88,.30],[.90,.125]],
   desktopAlbum:[[.17,.19],[.33,.125],[.52,.13],[.90,.13],[.925,.29]],
   phone:[[.17,.17],[.82,.18],[.16,.32],[.83,.34],[.51,.205]],
-  phoneAlbum:[[.14,.135],[.84,.14],[.13,.255],[.87,.255],[.51,.135]]
+  phoneAlbum:[[.14,.135],[.84,.14],[.13,.255],[.87,.255],[.51,.135]],
+  phonePortrait:[[.105,.50],[.88,.44],[.145,.64],[.89,.61],[.725,.367]]
 };
 let fireCounts=[];
 let firePatterns=[];
@@ -3030,7 +3617,8 @@ function launchFireworks(){
   if(!fireCounts.length)fireCounts=shuffled([1,2,3,4,5]);
   const count=fireCounts.pop();
   const mobile=portrait(),gallery=STATE.mode==='SCATTER'&&orbitPhotos.length>0;
-  const lanes=shuffled(mobile?(gallery?fireLanes.phoneAlbum:fireLanes.phone):(gallery?fireLanes.desktopAlbum:fireLanes.desktop));
+  const phoneLanes=protectBackdropPortrait()?fireLanes.phonePortrait:(gallery?fireLanes.phoneAlbum:fireLanes.phone);
+  const lanes=shuffled(mobile?phoneLanes:(gallery?fireLanes.desktopAlbum:fireLanes.desktop));
   const palettes=shuffled(firePalettes);
   const patterned=count>1&&Math.random()<.68?Math.floor(Math.random()*count):-1;
   const radius=mobile?Math.min(innerWidth*.122,innerHeight*.068,60):Math.min(innerWidth*.063,innerHeight*.105,89);
@@ -3052,22 +3640,21 @@ function fireworkInterval(count){
   return (reducedMotion?2.25:1.20)+count*.115+Math.random()*.46;
 }
 function igniteFirework(target,shape,palette,radius,age,quiet){
-  const spark=burstSlots.find(item=>!item.visible)||burstSlots.reduce((oldest,item)=>
-    item.material.uniforms.age.value>oldest.material.uniforms.age.value?item:oldest);
+  const spark=burstSlots.find(item=>!item.group.visible)||burstSlots.reduce((oldest,item)=>
+    item.ink.age.value>oldest.ink.age.value?item:oldest);
   const focal=innerHeight/(2*Math.tan(camera.fov*Math.PI/360));
   const [main,accent]=palette;
-  const {lift,flash}=spark.userData;
-  spark.geometry=shape.geometry;
-  spark.position.copy(target);
-  spark.rotation.set(0,shape.structured?0:Math.random()*TAU,(Math.random()-.5)*.19);
-  spark.scale.setScalar(radius*Math.abs(camera.position.z-target.z)/(7.6*focal));
-  const ink=spark.material.uniforms;
+  const {group,points,ink,lift,flash}=spark;
+  points.geometry=shape.geometry;
+  group.position.copy(target);
+  group.rotation.set(0,shape.structured?0:Math.random()*TAU,(Math.random()-.5)*.19);
+  group.scale.setScalar(radius*Math.abs(camera.position.z-target.z)/(7.6*focal));
   ink.age.value=age;ink.burstGain.value=1;ink.structured.value=Number(shape.structured);
   ink.fireTintA.value.setHex(main);ink.fireTintB.value.setHex(accent);
   lift.material.color.setHex(accent);flash.material.color.setHex(main);
-  lift.visible=flash.visible=false;
-  spark.userData.quiet=quiet;
-  spark.visible=true;
+  lift.visible=flash.visible=points.visible=false;
+  spark.quiet=quiet;
+  group.visible=true;
 }
 function burstAtPixel(x,y){
   const target=fireworkPoint(x,y,-1);
@@ -3078,14 +3665,14 @@ function burstAtPixel(x,y){
   }
   pulseStart=vars.seconds.value;
 }
-function animateFireworks(dt,memoryLight){
-  for(const spark of burstSlots){
-    if(!spark.visible)continue;
-    const age=spark.material.uniforms.age.value+=dt;
-    if(age>=2.45){spark.visible=false;continue;}
-    const {lift,flash,quiet}=spark.userData;
-    const gain=quiet?1:1-.78*memoryLight;
-    spark.material.uniforms.burstGain.value=gain;
+function animateFireworks(dt,rest){
+  for(const {group,points,ink,lift,flash,quiet} of burstSlots){
+    if(!group.visible)continue;
+    const age=ink.age.value+=dt;
+    if(age>=2.45){group.visible=false;continue;}
+    const gain=quiet?1:1-.78*rest;
+    ink.burstGain.value=gain;
+    points.visible=age>.015;
     lift.visible=age<0;
     if(lift.visible){lift.position.set(age*.9,age*8.5,0);lift.material.opacity=.83*gain;}
     flash.visible=age>=0&&age<.28;
@@ -3095,8 +3682,13 @@ function animateFireworks(dt,memoryLight){
 
 const portrait=()=>innerHeight>innerWidth && innerWidth<900;
 let baseTreeScale=1,maxRatio=1,renderRatio=1;
+let personTreeScale=1,personLayoutMix=0;
+const treeCenter=new THREE.Vector2(),personTreeCenter=new THREE.Vector2();
 let perfFrames=0,lateFrames=0,timeSpent=0;
-let resizeFrame=0,contextLost=false;
+const renderLevels=[1,.87,.75,.66];
+let renderLevel=0,steadyWindows=0;
+let resizeFrame=0,contextLost=false,sceneNeedsPaint=false;
+const bootNote=document.getElementById('bootnote');
 function resolution(ratio){
   renderRatio=ratio;
   renderer.setDrawingBufferSize(innerWidth,innerHeight,ratio);
@@ -3104,20 +3696,32 @@ function resolution(ratio){
   const quality=ratio/maxRatio;
   leafGeo.setIndex(quality<.79?leafLight:leafFull);
   resizeAtmosphere(quality);
+  sceneNeedsPaint=true;
 }
 function layout(){
   camera.aspect=innerWidth/innerHeight;
   camera.updateProjectionMatrix();
   maxRatio=Math.min(devicePixelRatio||1,portrait()?1.66:1.70,Math.sqrt(2650000/(innerWidth*innerHeight)));
-  resolution(maxRatio);
+  resolution(maxRatio*renderLevels[renderLevel]);
   perfFrames=lateFrames=timeSpent=0;
   const mobile=portrait(), viewH=2*62*Math.tan(camera.fov*Math.PI/360);
   vars.galaxyScale.value=mobile?.69:.96;
   const x=mobile?0:viewH*camera.aspect*.184;
-  treeGroup.position.set(x, mobile?6.0:-.35,0);
+  treeCenter.set(x,mobile?6.0:-.35);
+  personTreeCenter.set(viewH*camera.aspect*.253,-6.1);
   baseTreeScale=mobile?Math.min(.94,viewH*camera.aspect*.94/24):1.16;
-  treeGroup.scale.setScalar(baseTreeScale);
+  personTreeScale=Math.min(.64,viewH*camera.aspect*.51/24);
+  personLayoutMix=Number(mobile&&protectBackdropPortrait());
+  positionTree(personLayoutMix);
+  layoutMobileBackdrop();
   measureMemoryFrame();
+}
+function positionTree(mix){
+  const {lerp}=THREE.MathUtils;
+  treeGroup.position.x=lerp(treeCenter.x,personTreeCenter.x,mix);
+  treeGroup.position.y=lerp(treeCenter.y,personTreeCenter.y,mix);
+  const shapeScale=1-(portrait()?.135:.055)*vars.shapeMix.value.y-.035*vars.shapeMix.value.z;
+  treeGroup.scale.setScalar(lerp(baseTreeScale,personTreeScale,mix)*shapeScale);
 }
 layout();
 window.addEventListener('resize',()=>{
@@ -3127,32 +3731,47 @@ window.addEventListener('resize',()=>{
 canvas.addEventListener('webglcontextlost',event=>{
   event.preventDefault();
   contextLost=true;
-  const note=document.getElementById('bootnote');
-  note.hidden=false;note.textContent='画面暂时中断，刷新网页可以重新点亮星树。';
+  bootNote.hidden=false;bootNote.textContent='画面暂时中断，正在等待恢复。';
+});
+canvas.addEventListener('webglcontextrestored',()=>{
+  try{
+    rebuildStudioLighting();
+    layout();
+    previousDraw=nextDraw=0;
+    contextLost=false;
+    bootNote.hidden=true;
+  }catch{
+    bootNote.textContent='画面暂时无法恢复，可以刷新网页重试。';
+  }
 });
 
-let revealed=false, openingDone=false, growthStart=0, pulseStart=-20, nextFire=Infinity;
+let revealed=false, openingDone=false, unsealing=false, growthStart=0, pulseStart=-20, nextFire=Infinity;
+let crownFirePending=false;
 let orbitHold=.46, autoYaw=0;
 const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let growthLength=reducedMotion?5.6:8.55;
 const opening=document.getElementById('opening');
 function finishOpening() {
-  if(openingDone)return;
+  if(openingDone||unsealing)return;
+  unsealing=true;
+  opening.classList.add('unsealing');opening.inert=true;
+  if(reducedMotion)beginTreeReveal();
+  else setTimeout(beginTreeReveal,510);
+}
+function beginTreeReveal(){
   openingDone=true;growthStart=vars.seconds.value;
   document.body.classList.add('growing');
-  nextFire=growthStart+(reducedMotion?3.05:5.10);
+  crownFirePending=true;
   gestureArmedAt=performance.now()+1000;
-  if(opening){
-    releaseDreamCover();
-    opening.classList.add('done');
-    opening.inert=true;
-    setTimeout(()=>{opening.hidden=true;},700);
-  }
+  releaseDreamCover();
+  opening.classList.add('done');
+  setTimeout(()=>{opening.hidden=true;},700);
 }
 function reformFromGalaxy(){
   growthStart=vars.seconds.value;
   orbitHold=.56;
   growthLength=reducedMotion?3.3:4.75;
+  crownFirePending=true;nextFire=Infinity;
 }
 document.getElementById('skipBtn').disabled=false;
 document.getElementById('skipBtn').addEventListener('click',finishOpening);
@@ -3160,30 +3779,58 @@ window.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&!openingDone&&!els.dialog?.open)finishOpening();
 });
 const frameInterval=1000/60;
-let previousDraw=0,nextDraw=0, ornamentsAt=-1;
+let previousDraw=0,nextDraw=0,previousRaf=0,ornamentsAt=-1;
 let viewHandYaw=0,viewHandPitch=0;
 const crownHome=crown.position.clone();
 const viewDirection=new THREE.Vector3(0,0,0);
 const standInk=baseRing.children.map(line=>[line.material,line.material.opacity]);
+function tuneRenderQuality(dt){
+  perfFrames++;timeSpent+=dt;if(dt>.024)lateFrames++;
+  if(timeSpent<1.65)return;
+  let level=renderLevel;
+  if(lateFrames/perfFrames>.23){
+    level=Math.min(renderLevels.length-1,level+1);
+    steadyWindows=0;
+  }else if(level>0&&timeSpent/perfFrames<.0188&&lateFrames<3){
+    if(++steadyWindows>=3){level--;steadyWindows=0;}
+  }else steadyWindows=0;
+  if(level!==renderLevel){
+    renderLevel=level;
+    resolution(maxRatio*renderLevels[level]);
+  }
+  perfFrames=lateFrames=timeSpent=0;
+}
+function playAutomaticFireworks(time,growth,intact){
+  const showingPhotos=STATE.mode==='SCATTER'&&orbitPhotos.length>0;
+  if(showingPhotos||STATE.mode==='FOCUS')return;
+  if(crownFirePending&&STATE.mode==='TREE'){
+    if(growth<.955||intact<.9)return;
+    crownFirePending=false;
+    nextFire=time+fireworkInterval(launchFireworks());
+    return;
+  }
+  if(nextFire===Infinity)nextFire=time+fireworkInterval(1);
+  if(time>=nextFire&&giftPhotoStart===Infinity)nextFire=time+fireworkInterval(launchFireworks());
+}
 function animate(now){
   requestAnimationFrame(animate);
-  if(document.hidden){previousDraw=nextDraw=0;return;}
-  if(now+.6<nextDraw)return;
+  const fastDisplay=previousRaf>0&&now-previousRaf<12;
+  previousRaf=now;
+  if(document.hidden||contextLost){previousDraw=nextDraw=0;return;}
+  if(sceneDialogOpen()){
+    previousDraw=nextDraw=0;
+    if(art.last<0)drawAtmosphere(vars.seconds.value,!openingDone);
+    if(sceneNeedsPaint&&openingDone){renderer.render(scene,camera);sceneNeedsPaint=false;}
+    return;
+  }
+  if(fastDisplay&&now+.6<nextDraw)return;
   const dt=previousDraw?Math.min(.10,Math.max(.001,(now-previousDraw)/1000)):1/60;
   previousDraw=now;
-  nextDraw=nextDraw?Math.max(now+1,nextDraw+frameInterval*Math.max(1,Math.floor((now-nextDraw)/frameInterval)+1)):now+frameInterval;
+  nextDraw=fastDisplay&&nextDraw?nextDraw+frameInterval*Math.max(1,Math.floor((now-nextDraw)/frameInterval)+1):now+frameInterval;
   const time=vars.seconds.value+=dt;
   drawAtmosphere(time,!openingDone);
-  if(!openingDone||contextLost)return;
-  if(time-growthStart>2.2){
-    perfFrames++;timeSpent+=dt;if(dt>.024)lateFrames++;
-    if(timeSpent>=1.65){
-      const next=lateFrames/perfFrames>.22?Math.max(maxRatio*.66,renderRatio*.87):
-        timeSpent/perfFrames<.0188&&lateFrames<3?Math.min(maxRatio,renderRatio*1.052):renderRatio;
-      if(Math.abs(next-renderRatio)>.015)resolution(next);
-      perfFrames=lateFrames=timeSpent=0;
-    }
-  }
+  if(!openingDone)return;
+  if(time-growthStart>2.2)tuneRenderQuality(dt);
   const age=time-growthStart;
   const g=clamp((age-orbitHold)/growthLength,0,1);
   STATE.growth=g;
@@ -3209,14 +3856,17 @@ function animate(now){
   viewHandYaw+=((STATE.hasHand?STATE.palmYaw:0)-viewHandYaw)*handFollow;
   viewHandPitch+=((STATE.hasHand?STATE.palmPitch*.4:0)-viewHandPitch)*handFollow;
   treeGroup.rotation.set(STATE.pitch+viewHandPitch,STATE.yaw+autoYaw+viewHandYaw,0);
-  treeGroup.scale.setScalar(baseTreeScale*(1-(portrait()?.135:.055)*vars.shapeMix.value.y-.035*vars.shapeMix.value.z));
+  personLayoutMix+=(Number(portrait()&&protectBackdropPortrait())-personLayoutMix)*styleFollow;
+  positionTree(personLayoutMix);
   treeGroup.position.z=-6*STATE.focus;
   camera.position.set(0,1.55,STATE.camZ);
   viewDirection.set(0,0,0);camera.lookAt(viewDirection);
-  if(!revealed&&g>.74){
+  if(!revealed&&(giftView?g===1:g>.74)){
     revealed=true;els.letter.classList.add('shown');document.body.classList.replace('growing','reveal');
+    scheduleGiftPhotos();
   }
   fir.visible=g>.002&&intact>.001;
+  if(fir.visible)updateNeedleRange(vars.growth.value);
   const foilProgress=clamp(vars.growth.value,0,1);
   foilGeo.setDrawRange(0,12*Math.floor(foilSteps*foilProgress));
   foil.visible=foilProgress>0&&intact>.015;
@@ -3256,15 +3906,16 @@ function animate(now){
   reflection.scale.set(treeGroup.scale.x,-treeGroup.scale.y,treeGroup.scale.z);
   reflection.visible=renderRatio/maxRatio>.72&&(art.stage==='aurora'||art.stage==='terminal');
   mirrorStars.rotation.copy(treeGroup.rotation);
-  animateFireworks(dt,memoryLight);
-  if(time>=nextFire)nextFire=time+fireworkInterval(launchFireworks());
+  animateFireworks(dt,Math.max(memoryLight,STATE.focus));
+  playAutomaticFireworks(time,g,intact);
   animateMemoryGallery(dt);
   renderer.render(scene,camera);
+  sceneNeedsPaint=false;
 }
 
 const warmRender=renderer.compileAsync?.(scene,camera);
 warmRender?.catch(()=>{});
-window.__TREE_READY = true;document.getElementById('bootnote').hidden=true;requestAnimationFrame(animate);
+window.__TREE_READY = true;bootNote.hidden=true;requestAnimationFrame(animate);
 
 
 </script>
